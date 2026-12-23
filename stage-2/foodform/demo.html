@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Foodform · Рецепты</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{margin:0;background:#f0f0eb}
+#fh{--food:url(../assets/ingredients.jpg);--meals:url(../assets/dishes.jpg)}
+#fh .phone{min-height:100dvh;margin:0 auto;border-radius:0;max-width:480px;overflow:visible}
+#fh .bottom{position:sticky;bottom:0;z-index:2}
+#fh .pad{flex:1}
+#fh .controls{position:fixed;max-width:480px;margin:auto}
+#fh .sheet{max-height:93dvh;overflow-y:auto}
+#fh .phone:has(.controls){overflow:clip}
+</style></head>
+<body>
+<div id="fh" class="app-home" aria-label="Foodform · Рецепты" data-previous-label="Назад" data-next-label="Дальше">
+<section data-variant="Базилик" aria-label="Базилик" hidden><div class="phone basil" aria-label="Базилик"></div></section>
+<section data-variant="Томат и зелень" aria-label="Томат и зелень"><div class="phone tom" aria-label="Томат и зелень"></div></section>
+</div>
+<template id="fh-word"><svg viewBox="0 0 357 79" fill="currentColor" role="img" aria-label="foodform">
+<defs>
+<path id="ff-stem" d="M7 75V39H0V27H7V23Q7 3 28 3H36V16H30Q21 16 21 24V27H34V39H21V75Z"/>
+<path id="ff-round" fill-rule="evenodd" d="M25 25a25 25 0 1 0 .1 0M25 38a11.5 12.5 0 1 0 .1 0"/>
+</defs>
+<use href="#ff-stem"/><use href="#ff-round" x="33"/><use href="#ff-round" x="85"/>
+<path fill-rule="evenodd" d="M173 3H187V75H174V69C159 84 137 72 137 50S160 18 173 31ZM162 38a11.5 12.5 0 1 0 .1 0"/>
+<use href="#ff-stem" x="189"/><use href="#ff-round" x="222"/>
+<path d="M275 75V26H288V34Q292 25 304 25V40Q289 38 289 53V75Z"/>
+<path d="M307 75V26H319V32C322 27 326 25 331 25Q339 25 342 32C350 19 369 24 369 43V75H356V46Q356 37 350 38Q344 38 344 47V75H332V46Q332 37 326 38Q320 38 320 47V75Z" transform="translate(59 0) scale(.81 1)"/>
+</svg></template>
+<template id="fh-leaf"><svg viewBox="0 0 80 80" fill="currentColor" role="img" aria-label="Буква f с листком"><path d="M22 72V48H10V35H22C22 14 33 8 57 8V13C57 25 49 30 36 30V35H60C60 44 55 48 46 48H36V58Q36 72 22 72Z"/><path d="M44 69Q44 51 66 51Q66 69 44 69"/></svg></template>
+<template id="fh-tomato"><svg viewBox="0 0 80 80" fill="currentColor" role="img" aria-label="Томат в разрезе"><g id="ff-petal"><path fill-rule="evenodd" d="M40 39Q13 24 26 12Q40 0 54 12Q67 24 40 39M40 31Q32 17 40 17Q48 17 40 31"/></g><use href="#ff-petal" transform="rotate(60 40 40)"/><use href="#ff-petal" transform="rotate(120 40 40)"/><use href="#ff-petal" transform="rotate(180 40 40)"/><use href="#ff-petal" transform="rotate(240 40 40)"/><use href="#ff-petal" transform="rotate(300 40 40)"/><circle cx="40" cy="40" r="8"/></svg></template>
+<script src="app.js"></script>
+</body></html>

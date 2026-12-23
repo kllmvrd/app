@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Foodform · Два варианта на iPhone</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="iphone.css">
+<style>
+body{margin:0;background:#f3f2ef;color:#302e29;padding:12px 0 max(12px,env(safe-area-inset-bottom))}
+#fh{--food:url(../assets/ingredients.jpg);--meals:url(../assets/dishes.jpg)}
+</style>
+</head><body>
+<div id="fh" class="iphones" data-show="0" aria-label="Foodform на iPhone">
+<div class="switch" aria-label="Вариант интерфейса"><button type="button" aria-pressed="true">Базилик</button><button type="button" aria-pressed="false">Томат и зелень</button></div>
+<div class="twins">
+<section class="unit" aria-label="Базилик"><div class="label">Базилик</div>
+<div class="case"><div class="display">
+<div aria-hidden="true" class="status"><span>9:41</span><span class="island"></span>
+<svg viewBox="0 0 80 20" fill="currentColor" width="80" height="20">
+<rect x="1" y="12" width="3.6" height="5" rx="1"/><rect x="6" y="9" width="3.6" height="8" rx="1"/><rect x="11" y="6" width="3.6" height="11" rx="1"/><rect x="16" y="3" width="3.6" height="14" rx="1"/>
+<path d="M25 7Q35 -2 45 7L42.6 9.5Q35 3 27.4 9.5ZM29 11Q35 5.5 41 11L38.5 13.5Q35 10 31.5 13.5ZM32.8 15Q35 12.6 37.2 15L35 17.5Z"/>
+<rect x="51" y="4" rx="3.5" width="25" height="13" fill="none" stroke="currentColor" opacity=".55"/><rect x="53" y="6" width="21" height="9" rx="2"/><path d="M77 8Q81 10 77 13Z"/>
+</svg></div>
+<div class="phone basil" aria-label="Базилик"></div><div class="bar" aria-hidden="true"></div>
+</div></div></section>
+<section class="unit" aria-label="Томат и зелень"><div class="label">Томат и зелень</div>
+<div class="case"><div class="display">
+<div aria-hidden="true" class="status"><span>9:41</span><span class="island"></span>
+<svg viewBox="0 0 80 20" fill="currentColor" width="80" height="20">
+<rect x="1" y="12" width="3.6" height="5" rx="1"/><rect x="6" y="9" width="3.6" height="8" rx="1"/><rect x="11" y="6" width="3.6" height="11" rx="1"/><rect x="16" y="3" width="3.6" height="14" rx="1"/>
+<path d="M25 7Q35 -2 45 7L42.6 9.5Q35 3 27.4 9.5ZM29 11Q35 5.5 41 11L38.5 13.5Q35 10 31.5 13.5ZM32.8 15Q35 12.6 37.2 15L35 17.5Z"/>
+<rect x="51" y="4" rx="3.5" width="25" height="13" fill="none" stroke="currentColor" opacity=".55"/><rect x="53" y="6" width="21" height="9" rx="2"/><path d="M77 8Q81 10 77 13Z"/>
+</svg></div>
+<div class="phone tom" aria-label="Томат и зелень"></div><div class="bar" aria-hidden="true"></div>
+</div></div></section>
+</div></div>
+<template id="fh-word"><svg viewBox="0 0 357 79" fill="currentColor" role="img" aria-label="foodform">
+<defs>
+<path id="ff-stem" d="M7 75V39H0V27H7V23Q7 3 28 3H36V16H30Q21 16 21 24V27H34V39H21V75Z"/>
+<path id="ff-round" fill-rule="evenodd" d="M25 25a25 25 0 1 0 .1 0M25 38a11.5 12.5 0 1 0 .1 0"/>
+</defs>
+<use href="#ff-stem"/><use href="#ff-round" x="33"/><use href="#ff-round" x="85"/>
+<path fill-rule="evenodd" d="M173 3H187V75H174V69C159 84 137 72 137 50S160 18 173 31ZM162 38a11.5 12.5 0 1 0 .1 0"/>
+<use href="#ff-stem" x="189"/><use href="#ff-round" x="222"/>
+<path d="M275 75V26H288V34Q292 25 304 25V40Q289 38 289 53V75Z"/>
+<path d="M307 75V26H319V32C322 27 326 25 331 25Q339 25 342 32C350 19 369 24 369 43V75H356V46Q356 37 350 38Q344 38 344 47V75H332V46Q332 37 326 38Q320 38 320 47V75Z" transform="translate(59 0) scale(.81 1)"/>
+</svg></template>
+<template id="fh-leaf"><svg viewBox="0 0 80 80" fill="currentColor" role="img" aria-label="Буква f с листком"><path d="M22 72V48H10V35H22C22 14 33 8 57 8V13C57 25 49 30 36 30V35H60C60 44 55 48 46 48H36V58Q36 72 22 72Z"/><path d="M44 69Q44 51 66 51Q66 69 44 69"/></svg></template>
+<template id="fh-tomato"><svg viewBox="0 0 80 80" fill="currentColor" role="img" aria-label="Томат в разрезе"><g id="ff-petal"><path fill-rule="evenodd" d="M40 39Q13 24 26 12Q40 0 54 12Q67 24 40 39M40 31Q32 17 40 17Q48 17 40 31"/></g><use href="#ff-petal" transform="rotate(60 40 40)"/><use href="#ff-petal" transform="rotate(120 40 40)"/><use href="#ff-petal" transform="rotate(180 40 40)"/><use href="#ff-petal" transform="rotate(240 40 40)"/><use href="#ff-petal" transform="rotate(300 40 40)"/><circle cx="40" cy="40" r="8"/></svg></template>
+<script src="app.js"></script><script src="iphone.js"></script>
+</body></html>
