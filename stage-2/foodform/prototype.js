@@ -534,7 +534,7 @@ function detail(){
  const row=evaluate(i,p,false,isFav);
  const other=current?.manual?differences({reasons:p.must.filter(x=>!ids.includes(x)).map(x=>'Без обязательного продукта · '+names[x])}):noticesForRecipe(row);
 
- const missing=p.picks.length?[...ids.filter(x=>!p.picks.includes(x)).map(x=>names[x]),...needs[i].filter(x=>!p.base.includes(x)).map(x=>base[x])]:[];
+ const missing=p.picks.length?[...new Set([...ids.filter(x=>!p.picks.includes(x)).map(x=>names[x]),...needs[i].filter(x=>!p.base.includes(x)).map(x=>base[x])])]:[];
  const shopping=missing.length?'<p class="memo">'+(p.strict?'Не хватает':'Нужно докупить')+' · '+missing.join(', ')+'</p>':'';
  let adapt='';
  if(current){

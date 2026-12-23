@@ -1,0 +1,23 @@
+// A test-only composite recipe uses arugula in both the base and sauce.
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const read=n=>fs.readFileSync(path.join(__dirname,'../stage-2/foodform',n),'utf8');
+const phone={addEventListener(){},querySelector:()=>({scrollTop:0})};
+const root={querySelector:()=>phone,hasAttribute:()=>false};
+const window={addEventListener(){}};
+const document={getElementById:id=>id==='fh'?root:{innerHTML:'<svg></svg>'}};
+const source=['products.js','recipes.js','prototype.js'].map(read).join('\n').replace(/\}\)\(\);\s*$/,'window.test={act,evaluate,board,dishes,amounts,filters};})();');
+vm.runInNewContext(source,{window,document,localStorage:{getItem:()=>null,setItem(){}}});
+const {act,evaluate,board,dishes,amounts,filters}=window.test;
+dishes[0][1]=[0,2,5,3,4,2];
+amounts[0]=[100,10,150,20,2,10];
+filters.home.picks=[0];
+const row=evaluate(0,filters.home);
+assert.equal(row.missing.length,4);
+assert.equal(new Set(row.missing).size,4);
+assert.match(board([row]),/Докупить 4 продукта/);
+act('results');act('view0');
+const memo=phone.innerHTML.match(/<p class="memo">Нужно докупить · ([^<]+)<\/p>/);
+assert(memo,'Missing ingredients must appear in recipe details');
+assert.deepEqual(memo[1].split(', '),Array.from(row.missing));
+assert(!phone.innerHTML.includes('Рецепт сохранён'));
+console.log('Repeated ingredient: four unique missing products on card and in recipe; opening does not save.');
