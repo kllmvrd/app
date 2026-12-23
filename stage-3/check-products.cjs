@@ -1,0 +1,57 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const read=name=>fs.readFileSync(require('node:path').join(__dirname,'../stage-2/foodform',name),'utf8');
+for(const html of ['index.html','prototype.html'])assert.match(read(html),/products\.js[\s\S]*prototype\.js/);
+const catalog=read('products.js')+read('recipes.js');
+const list=vm.runInNewContext(catalog+';foodformProducts');
+assert.equal(list.length,200);
+assert.equal(new Set(list.map(r=>r.fdc)).size,list.length);
+assert.equal(new Set(list.map(r=>r.name)).size,list.length);
+const app=read('prototype.js').replace(/\}\)\(\);\s*$/,'window.test={productPhoto,tiles,lookup,nutrition,act,get:()=>({draft,mine})};})();');
+const storage=new Map();
+function open(){
+ const handlers={};
+ const field={focus(){},select(){},closest:()=>({offsetTop:10}),offsetTop:10};
+ const pad={querySelector:()=>field};
+ const phone={addEventListener:(k,fn)=>handlers[k]=fn,querySelector:()=>pad};
+ const root={querySelector:()=>phone,hasAttribute:()=>false};
+ const document={getElementById:id=>id==='fh'?root:{innerHTML:'<svg></svg>'}};
+ const window={addEventListener(){}};
+ const localStorage={getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)};
+ vm.runInNewContext(catalog+';'+app,{window,document,localStorage,Blob});
+ return {...window.test,phone,handlers,pad};
+}
+const {productPhoto,tiles,lookup,nutrition,act,get,phone,handlers,pad}=open();
+const cards=()=>Array.from(tiles().matchAll(/data-act="pick(\d+)"/g),m=>Number(m[1]));
+assert.equal(new Set(cards()).size,186);
+assert.deepEqual(cards().slice(0,6),[0,1,2,3,4,5]);
+assert.equal(tiles().match(/class="food"/g).length,186);
+assert.doesNotMatch(tiles(),/ккал|на 100 г/);
+act('categories');
+assert.match(phone.innerHTML,/Категории/);
+act('cat1');
+assert(cards().length>0 && cards().every(i=>list[i].category===list[0].category));
+act('pick0');act('categories');act('cat0');
+assert.match(tiles(),/data-act="pick0" aria-pressed="true"/);
+act('reset');
+for(const [id,r] of list.entries()){
+ const [sheet,cell,w,h]=productPhoto(id);
+ assert(cell>=0&&cell<w*h&&Number.isInteger(cell));
+ assert(fs.existsSync(require('node:path').join(__dirname,'../stage-2/assets',(sheet==='food'?'ingredients':sheet)+'.jpg')));
+ assert(r.macros.length===4&&r.macros.every(n=>Number.isFinite(n)&&n>=0));
+ if(![6,17,96,118,120,122,124,126,128,130,136,138,140,142].includes(id))assert(lookup(r.name).includes(id),r.name);
+ const computed=nutrition([{id,g:100}]);
+ r.macros.forEach((v,k)=>assert(Math.abs(computed[k]-v)<1e-8));
+}
+for(const word of ['протеин','семга','яйца','филе курицы','чеддер','помидор','гречка','мука','греческий йогурт'])assert(lookup(word).length,word);
+assert(!lookup('аааааааааааа').length);
+assert.notEqual(lookup('рис белый сухой')[0],lookup('рис белый вареный')[0]);
+act('favs');act('new');
+const type=(field,value)=>handlers.input({target:{value,dataset:{},hasAttribute:x=>x===field}});
+type('data-find','куриная гру');
+assert(pad.innerHTML.includes('Куриная грудка'));
+const chicken=lookup('куриная гру')[0];
+act('product'+chicken);
+handlers.input({target:{value:'150',dataset:{grams:'0'},hasAttribute:()=>false}});
+act('commit');
+assert.equal(open().get().mine[0].lines[0].id,chicken);
+console.log('200 unique items, values, names, aliases, weight and saved recipe OK');
